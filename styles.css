@@ -21,6 +21,7 @@ html[data-theme="dark"] {
   --tile-filled-border: #565758;
   --key-bg: #818384;
   --key-fg: #f7f7f7;
+  --absent: #404246; /* keyboard greying must stay visible: default key #818384 vs absent needs high contrast (was #787c7e - only 4% darker, effectively invisible) */
   --panel-bg: #1a1a1b;
   --overlay: rgba(18,18,19,0.9);
 }
