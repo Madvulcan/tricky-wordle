@@ -144,9 +144,10 @@ function render(d) {
     // per word
     const pw = Object.entries(d[`${mode}_words`] || {}).map(([w, s]) => ({ w, ...s }))
       .sort((a, b) => b.plays - a.plays);
+    const dateCol = (r) => (r.date ? `<td class="num-cell">${r.date}${r.game ? ` <span style="opacity:.45">#${r.game}</span>` : ""}</td>` : "<td></td>");
     document.getElementById(`${mode}-word-table`).innerHTML = pw.length
-      ? `<table><tr><th>Word</th><th>Plays</th><th>Solve %</th><th>Avg tries</th></tr>${pw.map((r) =>
-          `<tr><td>${r.w}</td><td class="num-cell">${r.plays}</td><td class="num-cell">${pct(r.wins, r.plays)}</td><td class="num-cell">${r.avg_tries ?? "—"}</td></tr>`).join("")}</table>`
+      ? `<table><tr><th>Word</th><th>Played</th><th>Plays</th><th>Solve %</th><th>Avg tries</th></tr>${pw.map((r) =>
+          `<tr><td>${r.w}</td>${dateCol(r)}<td class="num-cell">${r.plays}</td><td class="num-cell">${pct(r.wins, r.plays)}</td><td class="num-cell">${r.avg_tries ?? "—"}</td></tr>`).join("")}</table>`
       : "<em style='opacity:.5'>no games yet</em>";
   };
 
